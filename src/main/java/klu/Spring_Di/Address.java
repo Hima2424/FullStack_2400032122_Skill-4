@@ -1,44 +1,20 @@
 package klu.Spring_Di;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class Address {
 
-	String Street,city;
-	
-	//default constructor
-		public Address() {
-			
-			
-		}
-		
+	private String city;
+	private String state;
 
-	
-
-	public Address(String street, String city) {
-			super();
-			Street = street;
-			this.city = city;
-		}
-
-
-	public String getStreet() {
-		return Street;
+	public Address() {
+		city = "Hyderabad";
+		state = "Telangana";
 	}
 
-	public void setStreet(String street) {
-		Street = street;
+	public void display() {
+		System.out.println("City : " + city);
+		System.out.println("State : " + state);
 	}
-
-	public String getCity() {
-		return city;
-	}
-
-	public void setCity(String city) {
-		this.city = city;
-	}
-	
-	@Override
-	public String toString() {
-		return "Address [Street=" + Street + ", city=" + city + "]";
-	}
-
 }

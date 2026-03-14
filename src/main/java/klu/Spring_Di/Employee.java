@@ -1,55 +1,28 @@
 package klu.Spring_Di;
 
-import org.springframework.beans.factory.annotation.Autowired;//fetech the values even if we dont put the values
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
 public class Employee {
-	
-	@Value("20")
-	int id;
-	@Value("Chaitra")
-	String name;
-	
-	//@Autowired
-	Address addr;
-	
-	//default constructor
+
+	private int id;
+	private String name;
+	private Address addr;
+
 	public Employee() {
-		
-		
-	}
-	
-	
-	
-	public int getId() {
-		return id;
-	}
-	public void setId(int id) {
-		this.id = id;
-	}
-	public String getName() {
-		return name;
-	}
-	public void setName(String name) {
-		this.name = name;
-	}
-	public Address getAddr() {
-		return addr;
+		id = 101;
+		name = "Chaitra";
 	}
 
 	@Autowired
-	@Qualifier("add1")
 	public void setAddr(Address addr) {
 		this.addr = addr;
 	}
 
-	@Override
-	public String toString() {
-		return "Employee [id=" + id + ", name=" + name + ", addr=" + addr + "]";
+	public void display() {
+		System.out.println("Employee ID : " + id);
+		System.out.println("Employee Name : " + name);
+		addr.display();
 	}
-
-	
 }
